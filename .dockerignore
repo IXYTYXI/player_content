@@ -1,0 +1,6 @@
+.git
+.local-data
+.env
+.env.*
+__pycache__
+contact-protocol.source

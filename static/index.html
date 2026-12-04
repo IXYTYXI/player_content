@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef2f8">
+  <meta name="description" content="选择你的身份、国家或地区与职业，留下邮箱和留言，与我们取得联系。">
+  <title>联系我们</title>
+  <link rel="icon" href="/static/envelope.webp" type="image/webp">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contact-form">跳到联系表单</a>
+  <main class="contact-layout">
+    <section class="introduction" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="brand-symbol" aria-hidden="true"></span>联系中心</p>
+      <h1 id="page-title">联系我们<span aria-hidden="true">.</span></h1>
+      <p class="introduction-copy">有问题、建议或合作想法？<br>欢迎留言，我们会通过邮件回复你。</p>
+      <figure class="hero-art" aria-hidden="true">
+        <img src="/static/envelope.webp" width="800" height="800" fetchpriority="high" alt="">
+      </figure>
+    </section>
+
+    <section class="form-card" aria-labelledby="form-title">
+      <div id="form-view">
+        <header class="form-header">
+          <h2 id="form-title">给我们留言</h2>
+          <p>标有 <span class="required" aria-hidden="true">*</span><span class="sr-only">星号</span> 的项目为必填项。</p>
+        </header>
+        <noscript><p class="status-error">请启用 JavaScript 后提交留言。</p></noscript>
+        <form id="contact-form" action="/api/contact" method="post" tabindex="-1" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="identity">你的身份 <span class="required" aria-hidden="true">*</span></label>
+              <select id="identity" name="identity" required aria-describedby="identity-error" autocomplete="off">
+                <option value="" disabled selected>请选择身份</option>
+                <!-- options:identity -->
+              </select>
+              <p class="field-error" id="identity-error"></p>
+            </div>
+            <div class="field">
+              <label for="region">国家 / 地区 <span class="required" aria-hidden="true">*</span></label>
+              <select id="region" name="region" required aria-describedby="region-error" autocomplete="country">
+                <option value="" disabled selected>请选择国家或地区</option>
+                <!-- options:region -->
+              </select>
+              <p class="field-error" id="region-error"></p>
+            </div>
+            <div class="field">
+              <label for="occupation">职业 <span class="required" aria-hidden="true">*</span></label>
+              <select id="occupation" name="occupation" required aria-describedby="occupation-error" autocomplete="organization-title">
+                <option value="" disabled selected>请选择职业</option>
+                <!-- options:occupation -->
+              </select>
+              <p class="field-error" id="occupation-error"></p>
+            </div>
+            <div class="field">
+              <label for="name">称呼 <span class="optional">（选填）</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="name-error" placeholder="例如 王小明…">
+              <p class="field-error" id="name-error"></p>
+            </div>
+            <div class="field field-wide">
+              <label for="email">邮箱 <span class="required" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" spellcheck="false" autocapitalize="none" aria-describedby="email-error" placeholder="例如 name@example.com…">
+              <p class="field-error" id="email-error"></p>
+            </div>
+            <div class="field field-wide">
+              <label for="message">留言 <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" required maxlength="1000" rows="3" autocomplete="off" aria-describedby="message-help message-error" placeholder="告诉我们你想咨询的事情…"></textarea>
+              <div class="message-footer">
+                <p class="field-error" id="message-error"></p>
+                <span id="message-help" class="sr-only">最多填写 1,000 个字符。</span>
+                <span id="character-count" aria-hidden="true">0 / 1,000</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <p class="status-error" id="form-error" role="status"></p>
+            <button type="submit" id="submit-button" disabled><span class="spinner" aria-hidden="true" hidden></span><span id="submit-label">提交留言</span></button>
+          </div>
+        </form>
+      </div>
+      <section id="success-view" class="success-view" aria-labelledby="success-title" hidden>
+        <span class="success-mark" aria-hidden="true"></span>
+        <h2 id="success-title" tabindex="-1">留言已提交</h2>
+        <p>感谢你的留言。我们会通过你提供的邮箱回复。</p>
+        <button type="button" class="secondary-button" id="another-message">再写一条</button>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
